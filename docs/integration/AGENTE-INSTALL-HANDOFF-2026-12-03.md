@@ -1,11 +1,15 @@
-# Handoff de instalación autónoma en agente — agntia-seguros
-Fecha: 2026-12-03. README main: DOCUMENTATION_ONLY. Brecha: SDK/API, conectores de aseguradoras.
+# Mini auditoría y campaña de instalación — agntia-seguros
+Fecha 2026-12-03. Auditoría estática, sin tests ejecutados ni instalación real.
 
-## Prompt Codex de este repositorio
-Audita main y ramas con código exclusivo, árbol real, SHA, dependencias, SDK, API, pruebas, despliegues y conectores. Lee interfaces del repositorio padre agente SOLO EN LECTURA. NO modifiques agente ni hagas despliegues.
+## Hallazgo y brecha propia
+README dice documental, pero package.json enumera packages/contracts, domain, runtime, sdk, identity, integrations, persistence y apps/api: auditar código real antes de crear scaffold.
 
-Prepara una matriz por capacidad/SOP/dominio/actor, código, tests, API, proveedor y estados DECLARED, INSTALLED, CONNECTED, VERIFIED, ENABLED. Para cada proveedor Composio/MCP/API directa, identifica herramientas, scopes, cuenta manual imprescindible, secreto y prueba; no escribas secretos. No confundas mock o documentación con ejecución real.
+## Campaña de código en este repositorio
+- P0 AUDIT: main y ramas exclusivas, SHAs, archivos, scripts, SDK/API, CI y contratos. Comparar agente SOLO en lectura; documentar rutas y hunks antes de codificar.
+- P1 MANIFEST: ontología, dominio, SOPs, capacidades y estados DECLARED/INSTALLED/CONNECTED/VERIFIED/ENABLED, sin confundir documentación con runtime.
+- P2 INSTALL: reutilizar código y construir SDK/adapter/instalador idempotente solo donde falte, con dry-run, healthcheck y rollback.
+- P3 CONNECT: matriz Composio/MCP/API directa por capacidad, scopes, cuentas manuales, secretos, proveedores y pruebas; opt-in sin credenciales.
+- P4 CERT: typecheck/build/tests, paquete en consumidor temporal, contrato, multitenancy, fail-closed, rollback y GO/NO_GO.
 
-Propón y documenta patchsets con archivos/hunks: P0 auditoría de compatibilidad; P1 manifest y exports versionados; P2 adaptador host y paquete instalable idempotente; P3 conectores opt-in; P4 healthcheck, contract tests, instalación limpia, fail-closed, multitenancy y rollback. Implementa en este repo lo que pueda probarse con seguridad, sin efectos externos. Mantén identidad, autorizaciones, auditoría, kernel y runtime como autoridad del padre. Si la instalación requiere un cambio en agente, registra bloqueo y especificación de interfaz mínima, sin tocarlo. Entrega comandos exactos, matriz de riesgos y GO/NO_GO.
-
-
+## Encargo Codex
+Trabaja exclusivamente en agntia-seguros. Ejecuta primero P0 y contrasta README con implementación; enumera patchsets y archivos, evita duplicados. Implementa cambios seguros locales y documenta comandos de instalación, evidencia y bloqueos. Nunca modifiques agente, ni despliegues ni habilites efectos reales. Si el padre carece de interfaz necesaria, describe el contrato requerido y marca NO_GO.
