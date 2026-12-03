@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "agntia-seguros",
+  "domain": "seguros",
+  "version": "0.1.0",
+  "kind": "service",
+  "state": "DECLARED",
+  "enabled": false,
+  "artifacts": [
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/contracts",
+      "sourceDirectory": "packages/contracts"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/sdk",
+      "sourceDirectory": "packages/sdk"
+    }
+  ],
+  "sopReferences": [
+    "docs/README.md",
+    "docs/campaigns/35-sdk-typescript-hono-y-tools.md",
+    "docs/campaigns/36-bridge-de-agente-y-eventos.md"
+  ],
+  "capabilitySources": [
+    "packages/sdk/src/index.ts",
+    "packages/contracts/src/index.ts"
+  ],
+  "capabilities": [
+    {
+      "id": "insurance.policy.read",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "insurance.proposal.preview",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "insurance.estimate.preview",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "insurance.claim.prepare",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ],
+  "connectors": [
+    {
+      "category": "Fuentes de producto y operador autorizado",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ]
+}
