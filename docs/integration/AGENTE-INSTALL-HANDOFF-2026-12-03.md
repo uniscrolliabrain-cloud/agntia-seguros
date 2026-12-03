@@ -33,3 +33,11 @@ Construir el paquete declarativo con `npm pack ./integration/agente-module --ign
 El SDK y los contratos de Seguros comparten nombres de paquete con otras verticales. Usar un consumidor aislado hasta fijar la estrategia de coexistencia del host.
 
 Para el conjunto de servicio, con las dependencias de desarrollo del workspace ya disponibles, usar `node integration/agente-module/pack-service.mjs <directorio-de-salida-nuevo>`. El script compila ESM/tipos en staging, resuelve referencias de workspace a las versiones del conjunto y empaqueta los tarballs sin scripts de ciclo de vida. Instalar el conjunto completo en el consumidor temporal. Conservar su lockfile para repetir el ensayo.
+
+## Macroturno de verificación · 2026-12-03
+
+- **GO condicionado.** Typecheck, 133 tests y empaquetado ESM aprobados. SDK y contratos instalados e importados en consumidor separado.
+- Base de campaña en GitHub: `a242bb34bc4af4897593d4ed27c5ddc827ada8f4`.
+- Evidencia común: Empaquetado npm del módulo declarativo, instalación offline en un consumidor temporal, importación ESM, estados deshabilitados, huellas reproducibles con ficheros sintéticos, rechazo de entradas inválidas y retirada del paquete comprobados.
+- Pendiente: Resolver coexistencia con Marketing y Branding, validar revisión humana y permisos del host.
+- La calificación corresponde al alcance indicado. La integración con el registro y las autorizaciones de agente queda pendiente. Sin cambios de estado en el host, conectores reales ni despliegue.
